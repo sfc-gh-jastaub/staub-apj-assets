@@ -7,7 +7,10 @@
     "dev": "next dev -p 3100",
     "build": "next build",
     "start": "next start -p 3100",
-    "lint": "next lint"
+    "lint": "next lint",
+    "capture:sample": "node scripts/capture-sample.mjs",
+    "correct:sample": "python3 scripts/correct_sample.py",
+    "build:try": "node scripts/build-try.mjs"
   },
   "dependencies": {
     "next": "^16.3.1",

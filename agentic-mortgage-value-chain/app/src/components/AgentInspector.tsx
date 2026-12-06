@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import type { ActRow, LiveActivityRow } from '@/lib/types';
 import { pairToolCalls } from '@/lib/types';
+import { SAMPLE } from '@/lib/sample';
+import { SampleAiLabel } from '@/lib/sample-ui';
 
 /**
  * Everything recorded about one act, and for the two agent acts the full AGENT_AUDIT
@@ -95,7 +97,7 @@ export function AgentInspector({
       {isAgentAct && running ? (
         <>
           <h3 style={{ fontSize: 12, color: 'var(--muted)', margin: '14px 0 6px' }}>
-            LIVE — OBSERVED WHILE RUNNING
+            {SAMPLE ? 'RECORDED WHILE RUNNING' : 'LIVE — OBSERVED WHILE RUNNING'}
           </h3>
           {actLive.length ? (
             <div className="live">
@@ -135,6 +137,10 @@ export function AgentInspector({
         <>
           <h3 style={{ fontSize: 12, color: 'var(--muted)', margin: '16px 0 6px' }}>
             AGENT INTERNALS
+            <SampleAiLabel
+              source={act.ACT_NO === 4 ? 'Policy & Serviceability agent' : 'Progression agent'}
+              edited={(act as { SAMPLE_EDITED?: boolean }).SAMPLE_EDITED}
+            />
           </h3>
           <div className="kv">
             <div className="k">agent</div>

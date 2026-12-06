@@ -121,9 +121,9 @@
   {
     "id": "agentic-mortgage-value-chain",
     "title": "Agentic mortgage value chain",
-    "format": "Live demo",
+    "format": "Demo app",
     "industry": "Banking · Mortgages",
-    "summary": "A home-loan application walks itself through assessment: three PDFs landing on a stage start the run, AI_EXTRACT reads them, fixed SQL rules route them, and two Cortex Agents assess and decide, with an optional human gate. Only two of the six steps are agents.",
+    "summary": "A home-loan application walks itself through assessment: three PDFs landing on a stage start the run, AI_EXTRACT reads them, plain SQL routes the credit decision, and two Cortex Agents assess it against policy and decide what happens next, with an optional human gate. Only two of the six steps are agents.",
     "features": [
       "Cortex AI_EXTRACT",
       "Cortex Agents",
@@ -132,7 +132,7 @@
       "Triggered tasks",
       "Directory tables"
     ],
-    "time": "About 90 s per application; pre-seed history 6 to 15 min before presenting",
+    "time": "Browser demo with no account; live setup then about 90 s per application",
     "steps": [
       "Submission",
       "Extraction",
@@ -143,20 +143,36 @@
     ],
     "images": [
       {
+        "src": "assets/img/agentic-mortgage-value-chain-1.jpg",
+        "alt": "Gate at act 5: the Policy agent's REFER verdict at confidence 0.80 with the six policy clauses it retrieved through Cortex Search, waiting for a reviewer"
+      },
+      {
+        "src": "assets/img/agentic-mortgage-value-chain-2.jpg",
+        "alt": "Gate at act 4 before any agent runs: score 62, route FLAGGED, income variance of 18.5% against a 5% threshold, and the AI_EXTRACT evidence for each document"
+      },
+      {
+        "src": "assets/img/agentic-mortgage-value-chain-3.jpg",
+        "alt": "Act 4 internals: the Policy agent's three Cortex Search calls, returned out of order and paired by tool_use_id, with tokens in and out"
+      },
+      {
+        "src": "assets/img/agentic-mortgage-value-chain-4.jpg",
+        "alt": "Runs by router outcome: CLEAN, FLAGGED, INCOMPLETE and EXTRACTION FAILED, every run matching its expected outcome, and agents skipped on the two unusable files"
+      },
+      {
         "src": "assets/img/mortgage-flow.jpg",
         "alt": "Six steps from upload to governed record: documents arrive, AI_EXTRACT reads them, fixed rules route them, two Cortex Agents assess and decide, an optional human checkpoint, then the decision is recorded"
       }
     ],
     "links": [
       {
-        "kind": "guide",
-        "label": "README",
-        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/blob/main/agentic-mortgage-value-chain/README.md"
+        "kind": "try",
+        "label": "Try it",
+        "url": "agentic-mortgage-value-chain/try/"
       },
       {
         "kind": "guide",
-        "label": "Scenario",
-        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/blob/main/agentic-mortgage-value-chain/docs/demo-scenario.md"
+        "label": "Guide",
+        "url": "agentic-mortgage-value-chain/"
       },
       {
         "kind": "code",

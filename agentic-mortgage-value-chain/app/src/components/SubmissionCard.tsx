@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { DocumentRow, FixtureRow } from '@/lib/types';
+import { assetUrl } from '@/lib/sample';
 
 /**
  * The scenario, before anything runs.
@@ -41,9 +42,12 @@ export function SubmissionCard({
     .filter(Boolean);
 
   const docUrl = (doc: string) =>
-    runId
-      ? `/api/documents?stage=drop&runId=${encodeURIComponent(runId)}&doc=${encodeURIComponent(doc)}`
-      : `/api/documents?stage=library&fixture=${encodeURIComponent(submission.FIXTURE_ID)}&doc=${encodeURIComponent(doc)}`;
+    assetUrl(
+      runId
+        ? `/api/documents?stage=drop&runId=${encodeURIComponent(runId)}&doc=${encodeURIComponent(doc)}`
+        : `/api/documents?stage=library&fixture=${encodeURIComponent(submission.FIXTURE_ID)}&doc=${encodeURIComponent(doc)}`,
+      'pdf',
+    );
 
   const byType = new Map((documents ?? []).map((d) => [d.DOC_TYPE, d]));
 

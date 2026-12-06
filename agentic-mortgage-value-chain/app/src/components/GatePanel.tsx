@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { SAMPLE } from '@/lib/sample';
+import { SampleAiLabel } from '@/lib/sample-ui';
 import type { ActRow, ApplicationRecord, DocumentRow } from '@/lib/types';
 import { cleanExtracted } from '@/lib/types';
 
@@ -71,6 +73,10 @@ export function GatePanel({
           <>
             The Policy Agent has returned. Review its verdict and citations against the evidence
             before the Progression Agent acts on them.
+            <SampleAiLabel
+              source="Policy & Serviceability agent"
+              edited={(priorAgentAct as { SAMPLE_EDITED?: boolean } | undefined)?.SAMPLE_EDITED}
+            />
           </>
         )}
       </div>
@@ -212,7 +218,7 @@ export function GatePanel({
       <div className="actions">
         <input
           type="text"
-          placeholder="your name (recorded as approver)"
+          placeholder={SAMPLE ? 'approver (the recorded run was approved as “console”)' : 'your name (recorded as approver)'}
           value={who}
           onChange={(e) => setWho(e.target.value)}
           style={{ minWidth: 240 }}
@@ -228,7 +234,9 @@ export function GatePanel({
           I disagree
         </button>
         <span style={{ color: 'var(--muted)', fontSize: 11.5 }}>
-          Approval is a table write. You can close the browser and the chain still continues.
+          {SAMPLE
+            ? 'In the live demo approval is a table write: you could close the browser and the chain would still continue. Here it replays the recorded approval.'
+            : 'Approval is a table write. You can close the browser and the chain still continues.'}
         </span>
       </div>
 

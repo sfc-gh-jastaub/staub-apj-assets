@@ -1,6 +1,8 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import type { ApplicationRecord } from '@/lib/types';
+import { SampleAiLabel } from '@/lib/sample-ui';
 
 /**
  * APPLICATION_RECORD, grouped by the act that fills each field in.
@@ -11,7 +13,7 @@ import type { ApplicationRecord } from '@/lib/types';
  * hidden until it has a value.
  */
 export function GovernedRecord({ record }: { record: ApplicationRecord | null }) {
-  const groups: { label: string; fields: [string, unknown][] }[] = [
+  const groups: { label: string; ai?: string; fields: [string, unknown][] }[] = [
     {
       label: 'act 1 — submission',
       fields: [
@@ -41,6 +43,7 @@ export function GovernedRecord({ record }: { record: ApplicationRecord | null })
     },
     {
       label: 'act 4 — policy agent',
+      ai: 'Policy & Serviceability agent',
       fields: [
         ['policy verdict', record?.POLICY_VERDICT],
         ['clauses cited', count(record?.POLICY_CLAUSES)],
@@ -49,6 +52,7 @@ export function GovernedRecord({ record }: { record: ApplicationRecord | null })
     },
     {
       label: 'act 5 — progression agent',
+      ai: 'Progression agent',
       fields: [
         ['remediation actions', count(record?.REMEDIATION)],
         ['broker comms', record?.BROKER_COMMS ? 'drafted' : null],
@@ -66,13 +70,26 @@ export function GovernedRecord({ record }: { record: ApplicationRecord | null })
   return (
     <div className="record">
       {groups.map((g) => (
-        <Group key={g.label} label={g.label} fields={g.fields} />
+        <Group
+          key={g.label}
+          label={
+            g.ai ? (
+              <>
+                {g.label}
+                <SampleAiLabel source={g.ai} edited={(record as { SAMPLE_EDITED?: boolean } | null)?.SAMPLE_EDITED} />
+              </>
+            ) : (
+              g.label
+            )
+          }
+          fields={g.fields}
+        />
       ))}
     </div>
   );
 }
 
-function Group({ label, fields }: { label: string; fields: [string, unknown][] }) {
+function Group({ label, fields }: { label: ReactNode; fields: [string, unknown][] }) {
   return (
     <>
       <div className="sep">{label}</div>

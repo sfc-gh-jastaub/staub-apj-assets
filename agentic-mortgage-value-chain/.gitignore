@@ -4,6 +4,7 @@
 # Node / Next.js (app/)
 node_modules/
 .next/
+.next-try/
 *.tsbuildinfo
 next-env.d.ts
 

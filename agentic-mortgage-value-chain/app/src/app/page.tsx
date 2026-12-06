@@ -11,6 +11,8 @@ import { ArchitectureFlow } from '@/components/ArchitectureFlow';
 import type { Bootstrap, RunState } from '@/lib/types';
 import { configValue } from '@/lib/types';
 import { planRun, assessReadiness, isSeedSubmission } from '@/lib/demoScript';
+import { apiFetch, nextRecordedWrites, resetSample, SAMPLE } from '@/lib/sample';
+import { SampleRibbon } from '@/lib/sample-ui';
 
 /**
  * The console.
@@ -44,6 +46,9 @@ export default function Console() {
   /** True only while the currently-selected run is the one executing now. */
   const [isRunNow, setIsRunNow] = useState(false);
 
+  /** Static sample only: the Run now presses the recording continues with from here. */
+  const [recordedNext, setRecordedNext] = useState<{ body: unknown; liveMs: number; final: unknown }[]>([]);
+
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** Consecutive failed polls, for backoff. Reset on any success. */
   const failures = useRef(0);
@@ -51,7 +56,7 @@ export default function Console() {
   const resumeWaitSince = useRef<number | null>(null);
 
   const loadBootstrap = useCallback(async () => {
-    const res = await fetch('/api/bootstrap', { cache: 'no-store' });
+    const res = await apiFetch('/api/bootstrap', { cache: 'no-store' });
     const json = await res.json();
     if (!res.ok) {
       setError(json.error ?? 'bootstrap failed');
@@ -63,6 +68,11 @@ export default function Console() {
   useEffect(() => {
     void loadBootstrap();
   }, [loadBootstrap]);
+
+  // Every scene change in the sample reloads bootstrap, so re-read what the recording offers next.
+  useEffect(() => {
+    if (SAMPLE) void nextRecordedWrites('/api/demo').then(setRecordedNext);
+  }, [boot]);
 
   /**
    * One tick of the single polling endpoint.
@@ -88,7 +98,7 @@ export default function Console() {
     };
 
     try {
-      const res = await fetch(`/api/runs/${encodeURIComponent(id)}/state`, { cache: 'no-store' });
+      const res = await apiFetch(`/api/runs/${encodeURIComponent(id)}/state`, { cache: 'no-store' });
       const json = await res.json();
 
       if (!res.ok) {
@@ -178,7 +188,7 @@ export default function Console() {
     if (!runId) return;
     setBusy(true);
     try {
-      const res = await fetch(`/api/runs/${encodeURIComponent(runId)}/approve`, {
+      const res = await apiFetch(`/api/runs/${encodeURIComponent(runId)}/approve`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ actNo, approvedBy }),
@@ -199,9 +209,11 @@ export default function Console() {
   async function revert(targetRunId?: string) {
     const id = targetRunId ?? runId;
     if (!id) return;
+    // The static sample cannot un-run a recorded run; returning it to the pool is Start over.
+    if (SAMPLE) return startOverSample();
     setBusy(true);
     try {
-      const res = await fetch(`/api/runs/${encodeURIComponent(id)}/revert`, { method: 'POST' });
+      const res = await apiFetch(`/api/runs/${encodeURIComponent(id)}/revert`, { method: 'POST' });
       const json = await res.json();
       if (!res.ok) {
         // SP_REVERT_RUN refuses on a RUNNING run (R17). Show its own words.
@@ -218,7 +230,14 @@ export default function Console() {
     }
   }
 
+  /** Static sample only: back to the opening scene of the recording. */
+  function startOverSample() {
+    resetSample();
+    location.reload();
+  }
+
   async function reset() {
+    if (SAMPLE) return startOverSample();
     const ok = window.confirm(
       'FULL RESET deletes every run, including the pre-seeded history. The portfolio will ' +
         'be empty and re-seeding takes roughly 6-15 minutes of live agent runs.\n\n' +
@@ -228,7 +247,7 @@ export default function Console() {
     if (!ok) return;
     setBusy(true);
     try {
-      const res = await fetch('/api/reset', {
+      const res = await apiFetch('/api/reset', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ force: false }),
@@ -248,10 +267,15 @@ export default function Console() {
 
   /** Compound demo actions: pre-seed, reset-to-start, run now. */
   async function demoAction(action: 'preseed' | 'resetToStart' | 'runNow') {
+    if (SAMPLE && action === 'resetToStart') return startOverSample();
+    if (SAMPLE && action === 'preseed') {
+      setNotice('The pre-seeded history is already part of this recording: one run for each router outcome.');
+      return;
+    }
     setBusy(true);
     setNotice(null);
     try {
-      const res = await fetch('/api/demo', {
+      const res = await apiFetch('/api/demo', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         // mode and count are only meaningful for runNow; the API ignores them otherwise.
@@ -299,6 +323,21 @@ export default function Console() {
   const plan = planRun(mode, count, boot?.fixtures ?? []);
   const canRun = plan.chosen.length >= count;
 
+  // The sample can only replay what was recorded: the button is live for exactly that press.
+  const recordedRun = recordedNext.find((w) => {
+    const b = w.body as { action?: string; mode?: string; count?: number } | undefined;
+    return b?.action === 'runNow' && b.mode === mode && b.count === count;
+  });
+  const recordedChoices = recordedNext
+    .map((w) => w.body as { action?: string; mode?: string; count?: number } | undefined)
+    .filter((b) => b?.action === 'runNow')
+    .map((b) => `${b!.mode === 'GATED' ? 'Gated' : 'Autonomous'} · ${b!.count === 2 ? 'Multiple' : 'Single'} submission`);
+  // The run's own recorded wall time (as the rail shows it), not the replay's sped-up one.
+  const recordedFinal = recordedRun?.final as { run?: { ELAPSED_MS?: number; STATUS?: string } } | null | undefined;
+  const recordedWallS = recordedFinal?.run?.ELAPSED_MS ? Math.round(recordedFinal.run.ELAPSED_MS / 1000) : null;
+  const recordedDuration =
+    recordedWallS == null ? '' : recordedFinal?.run?.STATUS === 'GATE' ? ` (${recordedWallS} s live to the first gate)` : ` (${recordedWallS} s live)`;
+
   /** The submission shown as context: the selected run's, or the next one up. */
   const scenario = runId
     ? (boot?.fixtures.find((f) => f.FIXTURE_ID === state?.run.FIXTURE_ID) ?? null)
@@ -319,7 +358,14 @@ export default function Console() {
         >
           {readiness.state === 'READY' ? 'demo ready' : readiness.state.replace(/_/g, ' ')}
         </span>
+        {SAMPLE ? (
+          <span className="badge" data-status="RUNNING" title="Recorded responses, replayed in the browser">
+            sample
+          </span>
+        ) : null}
       </div>
+
+      <SampleRibbon />
 
       <div className="tabs" role="tablist">
         <button role="tab" aria-selected={tab === 'run'} onClick={() => setTab('run')}>
@@ -378,9 +424,9 @@ export default function Console() {
                   <button
                     className="runbtn"
                     onClick={() => demoAction('runNow')}
-                    disabled={busy || !canRun}
+                    disabled={busy || !canRun || (SAMPLE && !recordedRun)}
                   >
-                    Run now
+                    {SAMPLE ? `Replay the recorded run${recordedDuration}` : 'Run now'}
                   </button>
                   <button onClick={() => revert()} disabled={busy || !runId}>
                     Reset run
@@ -410,6 +456,18 @@ export default function Console() {
                   {!plan.exact
                     ? ' Note: the preferred submission type was unavailable, so the outcome may not be the one this setting usually shows.'
                     : ''}
+                  {SAMPLE && !recordedRun && !isRunNow ? (
+                    <>
+                      {' '}
+                      <strong style={{ color: 'var(--agent)' }}>
+                        {recordedChoices.length
+                          ? `This sample recorded ${recordedChoices.join(' or ')} next: set the switches to match.`
+                          : gateAct
+                            ? 'The recording continues at the gate below.'
+                            : 'That is the end of the recording. Use Start over in the banner to replay it.'}
+                      </strong>
+                    </>
+                  ) : null}
                 </>
               ) : (
                 <>
@@ -440,8 +498,10 @@ export default function Console() {
               <strong>Approved — waiting for the resume task.</strong> The approval is
               committed as a table row. A serverless task consuming a stream over{' '}
               <code>RUN_STATE</code> picks it up on a ~30s evaluation cycle, so there is a
-              short pause before the next act starts. Nothing is driving this from the
-              browser; you could close it and the chain would still continue.
+              short pause before the next act starts.{' '}
+              {SAMPLE
+                ? 'In the live demo nothing drives this from the browser; here the recorded run replays it, sped up.'
+                : 'Nothing is driving this from the browser; you could close it and the chain would still continue.'}
             </div>
           ) : null}
         </>

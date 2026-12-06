@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agentic mortgage value chain · guide</title>
+  <meta name="description" content="A home-loan application that walks itself through assessment on Snowflake: six acts, two of them Cortex Agents, the credit decision routed by plain SQL. Try the console in your browser." />
+  <script type="application/json" id="snowflake-report-metadata">
+  {
+    "generated": "2026-12-06",
+    "intent": "GitHub Pages guide for the agentic mortgage value chain demo; links to the static sample at ./try/",
+    "dataSources": [
+      { "type": "file", "path": "app/sample-data/manifest.json", "notes": "Recorded from the live console on 6 Dec 2026 by app/scripts/capture-sample.mjs (capturedAt 2026-12-06T09:23:57Z)" },
+      { "type": "file", "path": "app/sample-data/entries/*.json", "notes": "Every figure on this page comes from these files. AI_EXTRACT misreads were put back to the documents' values by app/scripts/correct_sample.py" },
+      { "type": "file", "path": "images/*.jpg", "notes": "Screenshots of the static sample, saved by app/scripts/click_through.py --images" }
+    ],
+    "sections": [
+      { "id": "acts", "title": "Six acts, two agents", "producerNotes": "Act names and kinds: entries/1.json acts. Corpus sizes: entries/1.json stats (6 clauses, 4 categories, 9 actions, 4 outcomes). Threshold 5%: entries/1.json config income_variance_threshold." },
+      { "id": "walkthrough", "title": "Walkthrough", "producerNotes": "Autonomous run (f02): entries/30.poll.json last snapshot: 72.7 s wall, 59,149 tokens, act 4 20.4 s with 3 policy_search calls, 37,247 in / 1,400 out, 6 clauses, REFER 0.6; act 5 14.6 s. Gated run (f04): entries/36.poll.json ends at the act 4 gate at 34.1 s; entries/43.poll.json; entries/46.poll.json last snapshot: 132.0 s, 60,994 tokens, score 62, variance 0.185 (corrected). INCOMPLETE run (f07): entries/4.json, 0 tokens." },
+      { "id": "real", "title": "What is real in Snowflake", "producerNotes": "Run table: run summaries in entries/2-5.json (seed), 30.poll.json (f02), 46.poll.json (f04). Object names checked against sql/01-09." },
+      { "id": "run", "title": "Run it yourself" }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f4f6fa, #0b0f17);
+      --panel: light-dark(#ffffff, #121826);
+      --panel-2: light-dark(#eef2f7, #182130);
+      --line: light-dark(#dbe2eb, #24303f);
+      --text: light-dark(#0e1726, #e6edf6);
+      --muted: light-dark(#4f6075, #8b9bb0);
+      --dim: light-dark(#6c7d92, #5d6f86);
+      --running: light-dark(#1b74b8, #2f9de3);
+      --done: light-dark(#13865a, #34c98a);
+      --gate: light-dark(#a8650b, #f0a63c);
+      --agent: light-dark(#4256c9, #7c9cff);
+      --ink: #0b0f17;
+      --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--running); text-underline-offset: 3px; }
+    h1, h2, h3 { margin: 0; letter-spacing: -0.01em; line-height: 1.2; }
+    p { margin: 0; }
+    code { font: 0.88em var(--mono); background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+    .eyebrow { font: 600 12px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--running); }
+    :focus-visible { outline: 2px solid var(--running); outline-offset: 2px; }
+
+    /* top bar */
+    .top { position: sticky; top: 0; z-index: 10; background: color-mix(in oklab, var(--ink) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid #24303f; }
+    .top .wrap { display: flex; align-items: center; gap: 28px; height: 58px; }
+    .back { color: #c4d0de; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .back:hover { color: #fff; }
+    .top nav { display: flex; gap: 22px; flex: 1; }
+    .top nav a { color: #8b9bb0; text-decoration: none; font-size: 14px; }
+    .top nav a:hover { color: #e6edf6; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; background: #2f9de3; color: #04121d; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
+    .btn:hover { background: #55b3ee; }
+    .btn.small { padding: 7px 14px; font-size: 14px; }
+
+    /* hero */
+    .hero { background: var(--ink); color: #e6edf6; border-bottom: 1px solid #24303f; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 52px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
+    .hero h1 { font-size: 40px; font-weight: 750; margin: 14px 0 18px; }
+    .hero h1 em { font-style: normal; color: #7c9cff; }
+    .hero p.lede { color: #b8c5d4; font-size: 17.5px; max-width: 34em; }
+    .hero .cta { display: flex; align-items: center; gap: 18px; margin-top: 28px; flex-wrap: wrap; }
+    .hero .note { color: #8b9bb0; font-size: 13.5px; max-width: 30em; }
+    .frame { border: 1px solid #24303f; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgb(0 0 0 / 0.45); }
+
+    section { padding: 72px 0; }
+    section + section { border-top: 1px solid var(--line); }
+    .head { max-width: 46em; margin-bottom: 34px; }
+    .head h2 { font-size: 32px; font-weight: 720; margin: 10px 0 12px; }
+    .head p { color: var(--muted); font-size: 17px; }
+
+    /* acts */
+    .acts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .act { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--dim); border-radius: 10px; padding: 14px 14px 16px; }
+    .act.agent { border-top-color: var(--agent); background: color-mix(in oklab, var(--agent) 7%, var(--panel)); }
+    .act.sql { border-top-color: var(--done); }
+    .act .no { font: 600 12px var(--mono); color: var(--dim); }
+    .act h3 { font-size: 16px; margin: 6px 0 6px; }
+    .chip { display: inline-block; font: 700 10.5px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+    .act.agent .chip { color: var(--agent); border-color: color-mix(in oklab, var(--agent) 45%, transparent); }
+    .act.sql .chip { color: var(--done); border-color: color-mix(in oklab, var(--done) 45%, transparent); }
+    .act p { color: var(--muted); font-size: 13.5px; margin-top: 8px; line-height: 1.5; }
+
+    /* walkthrough */
+    .steps { display: grid; gap: 44px; counter-reset: step; }
+    .step { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .step figure { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0b0f17; }
+    .step .text { padding-top: 6px; }
+    .step .text::before { counter-increment: step; content: counter(step, decimal-leading-zero); font: 700 13px var(--mono); color: var(--running); }
+    .step h3 { font-size: 21px; margin: 8px 0 10px; }
+    .step p { color: var(--muted); font-size: 15.5px; }
+    .step p + p { margin-top: 10px; }
+    .step .cap { margin-top: 14px; font-size: 13px; color: var(--dim); }
+    .step .cap strong { color: var(--text); font-weight: 600; }
+
+    /* real */
+    .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+    .card h3 { font-size: 17px; margin-bottom: 12px; }
+    dl.objects { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 9px 18px; margin: 0; font-size: 14.5px; }
+    dl.objects dt { font: 13px var(--mono); color: var(--text); padding-top: 2px; }
+    dl.objects dd { margin: 0; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); font-weight: 650; }
+    td.num { text-align: right; font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+    th.num { text-align: right; }
+    .route { font: 600 11.5px var(--mono); }
+    .route.clean { color: var(--done); } .route.flagged { color: var(--gate); } .route.stop { color: var(--muted); }
+    .fine { color: var(--dim); font-size: 13px; margin-top: 12px; }
+    .callout { margin-top: 28px; border: 1px dashed color-mix(in oklab, var(--agent) 55%, transparent); border-left: 3px solid var(--agent); background: color-mix(in oklab, var(--agent) 6%, var(--panel)); border-radius: 10px; padding: 18px 22px; }
+    .callout h3 { font-size: 16px; color: var(--agent); margin-bottom: 8px; }
+    .callout p { color: var(--muted); font-size: 15px; }
+    .callout p + p { margin-top: 8px; }
+
+    /* run */
+    .run { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+    .run p { color: var(--muted); font-size: 16.5px; }
+    .run p + p { margin-top: 12px; }
+    .run .links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .run .links a.alt { display: inline-flex; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .run .links a.alt:hover { border-color: var(--running); }
+
+    footer { border-top: 1px solid var(--line); padding: 30px 0 48px; color: var(--dim); font-size: 13px; }
+    footer p + p { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="back" href="https://sfc-gh-jastaub.github.io/staub-apj-assets/">&larr; All assets</a>
+      <nav aria-label="Page">
+        <a href="#acts">Six acts</a>
+        <a href="#walkthrough">Walkthrough</a>
+        <a href="#real">What is real</a>
+        <a href="#run">Run it yourself</a>
+      </nav>
+      <a class="btn small" href="./try/">Try the demo</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Banking · Mortgages · Live demo</span>
+          <h1>Upload to governed credit record in 73&nbsp;seconds. <em>Two of the six steps are agents.</em></h1>
+          <p class="lede">A customer applies for a home loan through BankRed's broker portal and uploads a payslip, a bank statement and the contract of sale. The upload is the trigger: no button, no batch window. Snowflake extracts the documents, plain SQL routes the credit decision, two Cortex Agents assess it against policy and decide what happens next, and an optional human gate shows a reviewer enough to disagree.</p>
+          <div class="cta">
+            <a class="btn" href="./try/">Try the demo &rarr;</a>
+            <p class="note">A static copy of the console in your browser: runs recorded on Snowflake on 6&nbsp;Dec&nbsp;2026, replayed sped up. No account needed, and nothing leaves the page.</p>
+          </div>
+        </div>
+        <div class="frame"><img src="images/01-console.jpg" width="2160" height="1350" alt="The console before a run: the six acts listed from the act catalog, acts 4 and 5 marked AGENT, and a Replay the recorded run button for Daniel Okafor's submission" /></div>
+      </div>
+    </div>
+
+    <section id="acts">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">The thesis</span>
+          <h2>Six acts. The credit decision is deterministic SQL.</h2>
+          <p>Extraction, arithmetic and threshold checks belong where anyone can read and audit them. Agents are used for the two steps that genuinely need judgement over text: applying credit policy, and deciding what happens next.</p>
+        </div>
+        <div class="acts">
+          <div class="act"><span class="no">1</span><h3>Submission</h3><span class="chip">Trigger</span><p>Three PDFs land on a stage. A stream on its directory table fires a triggered task.</p></div>
+          <div class="act"><span class="no">2</span><h3>Extraction</h3><span class="chip">AISQL</span><p><code>AI_EXTRACT</code> reads income, employer and purchase price into typed fields.</p></div>
+          <div class="act sql"><span class="no">3</span><h3>Validation</h3><span class="chip">SQL</span><p>Two rules, income variance against 5% and document completeness, then a four-way router.</p></div>
+          <div class="act agent"><span class="no">4</span><h3>Serviceability</h3><span class="chip">Agent</span><p>A Cortex Agent searches 6 policy clauses in 4 categories and cites only what it retrieved.</p></div>
+          <div class="act agent"><span class="no">5</span><h3>Progression</h3><span class="chip">Agent</span><p>A second agent takes act 4's verdict and picks from 9 catalogued actions across 4 outcomes.</p></div>
+          <div class="act"><span class="no">6</span><h3>Write back</h3><span class="chip">SQL</span><p>Closes one governed record per application, including for files the router stopped.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="walkthrough">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Walkthrough</span>
+          <h2>One application straight through, one held for a human</h2>
+          <p>The story the demo tells, in the order you click it. Every screen below is the static sample; the live console is the same, without the sample labels.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <figure><img src="images/02-submission.jpg" width="2160" height="1350" loading="lazy" alt="Setup and context tab: Daniel Okafor's incoming submission with declared income $96,000, purchase price $610,000, and three documents on the stage, with the expected outcome CLEAN stated before the run" /></figure>
+            <div class="text">
+              <h3>The submission, before anything runs</h3>
+              <p>Daniel Okafor declares $96,000 a year. His three documents are opened straight from the Snowflake stage they were uploaded to, and the expected outcome is stated up front, so the run is a prediction the audience can check.</p>
+              <p class="cap"><strong>Snowflake:</strong> internal stage <code>FIXTURE_LIBRARY</code>, files copied per run into <code>BROKER_DROP</code>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <figure><img src="images/04-agent-internals.jpg" width="2160" height="1350" loading="lazy" alt="Act 4 detail for the autonomous run: the Policy and Serviceability agent's three policy_search calls, each marked out of order and paired on tool_use_id, with 37,247 tokens in and 1,400 out" /></figure>
+            <div class="text">
+              <h3>Six acts in 72.7 seconds, and the agent's working shown</h3>
+              <p>Run autonomously, the application goes from upload to closed record in 72.7&nbsp;s and 59,149 tokens. Open act 4 and you see the Policy agent's own queries: three Cortex Search calls issued in parallel, whose results came back out of order and are paired by id rather than position.</p>
+              <p>It cited all 6 clauses and returned <code>REFER</code> at confidence 0.6: income checks out (0.8% variance), but the submission carries no loan amount or expenses, so serviceability cannot be computed.</p>
+              <p class="cap"><strong>Snowflake:</strong> Cortex Agent <code>POLICY_AGENT</code>, Cortex Search <code>POLICY_SEARCH</code>, every call logged to <code>AGENT_AUDIT</code>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <figure><img src="images/05-gate-act4.jpg" width="2160" height="1350" loading="lazy" alt="Gate at act 4 for Ravi and Anjali Patel: submission score 62, route FLAGGED, the income variance rule fired at 18.5% against a 5.0% threshold, and extracted evidence for each document with its provenance" /></figure>
+            <div class="text">
+              <h3>Gated: the reviewer sees the evidence before the agent runs</h3>
+              <p>Ravi and Anjali Patel declare $148,000; their payslip shows $120,620, an 18.5% gap against a 5% threshold. The run parks at act 4 before any inference. The gate shows the deterministic score of 62, which rule fired, and every extracted value with where it came from.</p>
+              <p>Approval is a row written to a table. A task watching that table resumes the run, so the browser could be closed in between.</p>
+              <p class="cap"><strong>Snowflake:</strong> <code>AI_EXTRACT</code>, scoring view <code>V_SUBMISSION_SCORE</code>, gate write via <code>SP_APPROVE_GATE</code>, resumed by <code>TASK_RESUME_GATES</code>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <figure><img src="images/06-gate-act5.jpg" width="2160" height="1350" loading="lazy" alt="Gate at act 5: the Policy agent's verdict REFER, confidence 0.80, and six clause references it retrieved, labelled as a sample AI response edited to match the documents" /></figure>
+            <div class="text">
+              <h3>The second gate reviews an AI verdict, with its citations</h3>
+              <p>After authorisation the Policy agent runs and the chain parks again. Now there is a verdict to judge: <code>REFER</code> at 0.80, six clauses cited, and the reasoning behind it. A human approving an LLM output is only a control if they could genuinely say no, so the citations and evidence sit next to the button.</p>
+              <p class="cap"><strong>Snowflake:</strong> agent handoff to <code>PROGRESSION_AGENT</code>, whose recorded input contains act 4's exact output.</p>
+            </div>
+          </div>
+          <div class="step">
+            <figure><img src="images/07-portfolio.jpg" width="2160" height="1350" loading="lazy" alt="Runs by router outcome: one INCOMPLETE and one EXTRACTION FAILED run with acts 4 and 5 skipped, two FLAGGED and two CLEAN runs, every run marked matched expectation" /></figure>
+            <div class="text">
+              <h3>Every router outcome, every run where it was expected</h3>
+              <p>The portfolio groups runs by the route the SQL chose. All four outcomes are present and all six recorded runs landed on the outcome their documents were built to produce.</p>
+              <p class="cap"><strong>Snowflake:</strong> run summaries from <code>V_RUN_SUMMARY</code>, read once per action rather than polled.</p>
+            </div>
+          </div>
+          <div class="step">
+            <figure><img src="images/08-incomplete.jpg" width="2160" height="1350" loading="lazy" alt="Grace Adeyemi's INCOMPLETE run: acts 1, 2, 3 and 6 done, acts 4 and 5 never started, the governed record shows 2 of 3 documents and route INCOMPLETE" /></figure>
+            <div class="text">
+              <h3>No inference on an unusable file</h3>
+              <p>Grace Adeyemi's submission is missing its contract of sale. The router sends it to <code>INCOMPLETE</code>, acts 4 and 5 never start, and the run spends 0 agent tokens. Act 6 still closes the record, so the application is returned rather than abandoned.</p>
+              <p class="cap"><strong>Snowflake:</strong> the routing <code>CASE</code> is evaluated presence-first, so a missing document is never mistaken for an unreadable one.</p>
+            </div>
+          </div>
+          <div class="step">
+            <figure><img src="images/03-architecture.jpg" width="2160" height="1350" loading="lazy" alt="Architecture flow on the setup tab: extraction, validation with its four routes evaluated in order, the serviceability and progression agents with what each takes in and puts out, and write back" /></figure>
+            <div class="text">
+              <h3>The whole flow, act by act</h3>
+              <p>The setup tab lays out what each act takes in, does and writes, and where it lives in Snowflake, including the edge where act 4's verdict and clause list are passed to act 5: the multi-agent handoff.</p>
+              <p class="cap"><strong>Snowflake:</strong> streams, triggered tasks, AISQL, Cortex Search and two Cortex Agents in one schema, <code>MORTGAGE_DEMO.CORE</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="real">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Under the replay</span>
+          <h2>What is real in Snowflake</h2>
+          <p>The sample replays responses the live console received from these objects. Nothing in it is mocked by hand except the corrections described below.</p>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <h3>The objects behind it</h3>
+            <dl class="objects">
+              <dt>BROKER_DROP</dt><dd>Internal stage with a directory table; documents land under a per-run prefix</dd>
+              <dt>BROKER_SUBMISSION_STREAM<br />BROKER_EXTRACT_STREAM</dt><dd>Two independent streams on that stage: one starts the run, one starts extraction the moment files arrive</dd>
+              <dt>TASK_PROCESS_SUBMISSION<br />TASK_EXTRACT_ON_ARRIVAL<br />TASK_RESUME_GATES</dt><dd>Stream-triggered tasks on <code>MORTGAGE_DEMO_WH</code> (auto-suspends after 60&nbsp;s); serverless was measured at about 10&times; too slow for <code>AI_EXTRACT</code></dd>
+              <dt>AI_EXTRACT</dt><dd>Reads each PDF into typed fields with per-document provenance</dd>
+              <dt>V_SUBMISSION_SCORE</dt><dd>The two rules and the four-way route, in plain SQL</dd>
+              <dt>POLICY_SEARCH</dt><dd>Cortex Search service over 6 active policy clauses in 4 categories</dd>
+              <dt>POLICY_AGENT<br />PROGRESSION_AGENT</dt><dd>Cortex Agents; the second calls <code>LOOKUP_REMEDIATION_ACTIONS</code> (9 actions, 4 outcomes)</dd>
+              <dt>APPLICATION_RECORD<br />RUN_STATE · AGENT_AUDIT · EVENT_LOG</dt><dd>The governed record, act states, every agent call, and the run's own log</dd>
+            </dl>
+          </div>
+          <div class="card">
+            <h3>The six recorded runs</h3>
+            <table>
+              <thead><tr><th>Applicant</th><th>Mode</th><th>Route</th><th class="num">Wall</th><th class="num">Tokens</th></tr></thead>
+              <tbody>
+                <tr><td>Daniel Okafor</td><td>Autonomous</td><td><span class="route clean">CLEAN</span></td><td class="num">72.7 s</td><td class="num">59,149</td></tr>
+                <tr><td>Ravi &amp; Anjali Patel</td><td>Gated</td><td><span class="route flagged">FLAGGED</span></td><td class="num">132.0 s</td><td class="num">60,994</td></tr>
+                <tr><td>Priya Sharma</td><td>Autonomous</td><td><span class="route clean">CLEAN</span></td><td class="num">68.1 s</td><td class="num">53,317</td></tr>
+                <tr><td>Sophie Marchetti</td><td>Autonomous</td><td><span class="route flagged">FLAGGED</span></td><td class="num">120.4 s</td><td class="num">57,411</td></tr>
+                <tr><td>Grace Adeyemi</td><td>Autonomous</td><td><span class="route stop">INCOMPLETE</span></td><td class="num">134.3 s</td><td class="num">0</td></tr>
+                <tr><td>Hamish Kowalski</td><td>Autonomous</td><td><span class="route stop">EXTRACTION_FAILED</span></td><td class="num">149.0 s</td><td class="num">0</td></tr>
+              </tbody>
+            </table>
+            <p class="fine">The gated run's 132.0&nbsp;s includes both human approvals and the resume task's wake-ups. The last four were seeded together and processed one at a time, so the later ones' wall time includes queueing behind the runs ahead of them.</p>
+          </div>
+        </div>
+        <div class="callout">
+          <h3>What was corrected by hand, and why</h3>
+          <p>In this recording <code>AI_EXTRACT</code> dropped the decimal point on some figures: every bank-statement closing balance came back 100&times; too high, and the Patels' payslip read $12,062,000 instead of $120,620, an 8,050% variance. The live pipeline routed what it read (the Policy agent called the figure implausible and returned the file to the broker).</p>
+          <p>For the sample, extracted values were put back to the figures written into the PDFs, and the two agent answers on the Patel run that reacted to the misread were rewritten for the true 18.5% gap, following the same agent's real answer for the other flagged application. Those two are labelled "edited to match the documents" in the demo. Timings, tokens, tool calls and clause retrieval are as recorded.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="run">
+      <div class="wrap run">
+        <div>
+          <span class="eyebrow">Run it yourself</span>
+          <h2 style="font-size:32px;margin:10px 0 14px">Show it live on your own account</h2>
+          <p>Numbered SQL scripts build the backend in a single <code>MORTGAGE_DEMO</code> database; the console is a Next.js app you run locally with a programmatic access token. The README lists the prerequisites (Cortex <code>AI_EXTRACT</code>, Cortex Search and Cortex Agents), the run order and how to clean up.</p>
+          <p>Pre-seed the history before presenting (6 to 15 minutes); after that each application takes a minute or two.</p>
+        </div>
+        <div class="links">
+          <a class="btn" href="./try/">Try the demo &rarr;</a>
+          <a class="alt" href="https://github.com/sfc-gh-jastaub/staub-apj-assets/blob/main/agentic-mortgage-value-chain/README.md">Live setup (README)</a>
+          <a class="alt" href="https://github.com/sfc-gh-jastaub/staub-apj-assets/tree/main/agentic-mortgage-value-chain">Code</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>BankRed, its applicants, employers, documents and credit policy are fictional and generated for this demo; no customer data is involved. The policy logic is illustrative and is not production lending logic or regulatory advice.</p>
+      <p>A field-built example shared as-is; not official Snowflake documentation. Snowflake, Cortex and related marks are trademarks of Snowflake Inc.</p>
+    </div>
+  </footer>
+</body>
+</html>
