@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="snowflake-source" content="cortex-agent-authored">
+  <meta name="description" content="Snowflake demos, hands-on workshops and Cortex Code build methods from Partner Solutions Engineering in APJ. Each runs end to end in one Snowflake account on generated data.">
+  <title>APJ Assets · Snowflake demos, workshops and build methods</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script type="application/json" id="snowflake-report-metadata">{"generated":"2026-12-06","intent":"Catalog of Snowflake demos, workshops and build methods; each card links to the asset's guide, browser demo and code","dataSources":[{"type":"file","path":"assets.json","notes":"One entry per asset. Text and features come from each asset's README or guide."}],"sections":[{"id":"catalog","title":"The catalog","producerNotes":"Client-rendered from same-origin assets.json."}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="wordmark" href="#top" aria-label="APJ Assets home"><span class="mark" aria-hidden="true"></span>APJ Assets</a>
+      <nav class="top-nav" aria-label="Site">
+        <a href="#catalog">Catalog</a>
+        <a href="#use">How to use</a>
+        <a href="https://github.com/sfc-gh-jastaub/staub-apj-assets">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Partner Solutions Engineering · APJ</p>
+          <h1 id="hero-title">Snowflake assets,<br><span>ready to run.</span></h1>
+          <p class="lede">Working demos, hands-on workshops and Cortex Code build methods. Each one runs end to end in a single Snowflake account on generated data. Read the guide, try the browser demo where there is one, then take the code.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#catalog">Browse the catalog <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <dl class="hero-stats" id="hero-stats" aria-label="Catalog at a glance"></dl>
+      </div>
+    </section>
+
+    <section class="use" id="use" aria-labelledby="use-title">
+      <div class="wrap">
+        <h2 id="use-title" class="sr-only">How to use an asset</h2>
+        <ol class="use-steps">
+          <li><span class="use-num">01</span><div><h3>See it</h3><p>Every card links to the asset's guide or README: the business problem, how it runs and the Snowflake features it uses.</p></div></li>
+          <li><span class="use-num">02</span><div><h3>Try it</h3><p>Assets with a <em>Try it</em> button run in your browser on sample data, with no account. Everything else runs in a trial or demo account.</p></div></li>
+          <li><span class="use-num">03</span><div><h3>Take it</h3><p>Open the repo in a Snowflake Workspace (<em>From Git repository</em>) or clone it, follow the README's run order, then adapt it with Cortex Code.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="wrap">
+        <div class="catalog-head">
+          <div>
+            <p class="eyebrow">The catalog</p>
+            <h2 id="catalog-title">Find a starting point.</h2>
+          </div>
+          <div class="controls" role="search">
+            <label class="sr-only" for="search">Search assets</label>
+            <input id="search" type="search" placeholder="Search agents, governance, tax…" autocomplete="off">
+            <label class="sr-only" for="format">Format</label>
+            <select id="format"><option value="">All formats</option></select>
+            <label class="sr-only" for="feature">Snowflake feature</label>
+            <select id="feature"><option value="">All features</option></select>
+            <button type="button" class="link-button" id="reset" hidden>Reset</button>
+          </div>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Loading the catalog…</p>
+        <div id="load-error" class="message" role="alert" hidden><h3>The catalog couldn't load.</h3><p>Check your connection and refresh the page.</p></div>
+        <noscript><p class="message">Turn on JavaScript to browse the catalog, or see the <a href="https://github.com/sfc-gh-jastaub/staub-apj-assets#whats-here">list on GitHub</a>.</p></noscript>
+        <div id="empty" class="message" hidden><h3>Nothing matches.</h3><p>Try a broader search or reset the filters.</p><button type="button" class="button secondary" id="reset-empty">Show everything</button></div>
+        <div id="grid" class="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="details" class="details" aria-labelledby="details-title">
+    <button type="button" class="details-close" id="details-close" aria-label="Close details">×</button>
+    <div id="details-body"></div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="wordmark small" href="#top"><span class="mark" aria-hidden="true"></span>APJ Assets</a>
+        <p>Field-built examples, shared as-is to help partners and customers get hands-on quickly. They are not official Snowflake products or documentation and are not supported by Snowflake Support. Every dataset is generated; no customer or personal data is used. Feature availability varies by edition, cloud and region, and running an asset uses credits in your account.</p>
+        <p>Snowflake, Cortex, Snowpark and Streamlit are trademarks of Snowflake Inc. Company names in the assets are fictional.</p>
+      </div>
+      <div class="footer-meta">
+        <a href="https://github.com/sfc-gh-jastaub/staub-apj-assets">Repository</a>
+        <a href="https://github.com/sfc-gh-jastaub/staub-apj-assets/issues">Questions or suggestions</a>
+        <span>Updated <time datetime="2026-12-06">6 December 2026</time></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,310 @@
+[
+  {
+    "id": "teal-agentic-operations",
+    "title": "Teal Agentic Operations",
+    "format": "Demo app",
+    "industry": "Insurance · Automotive · Energy",
+    "summary": "One decision loop across an insurer, a car dealer group and a fuel retailer: a morning AI brief, weather risks sized by a model for a manager to investigate, and flood campaigns a Cortex Agent prepares and stops for approval.",
+    "features": [
+      "Cortex Agents",
+      "Cortex Analyst",
+      "Semantic Views",
+      "Cortex AI_COMPLETE",
+      "Snowflake ML",
+      "Model Registry",
+      "Tasks"
+    ],
+    "time": "Browser demo with no account; live setup about 8 min",
+    "steps": [
+      "Morning brief",
+      "Investigate a risk",
+      "Agent prepares a campaign",
+      "Person approves"
+    ],
+    "images": [
+      {
+        "src": "assets/img/teal-02-dashboard.jpg",
+        "alt": "Operations dashboard: KPIs from the SV_INSURANCE_OPS semantic view, a 24-hour PSI forecast, six flash-flood warnings and two decisions waiting"
+      },
+      {
+        "src": "assets/img/teal-04-ask.jpg",
+        "alt": "Ask about your business: Teal Advisor answers with Cortex Analyst over the semantic view and shows the SQL it ran"
+      },
+      {
+        "src": "assets/img/teal-08-review.jpg",
+        "alt": "Agent review: seven Cortex Agent tool calls, each logged in Snowflake, with guardrails passed and the campaign waiting for a person to approve"
+      },
+      {
+        "src": "assets/img/teal-09-hub.jpg",
+        "alt": "Agentic Campaign Hub: the day's campaigns after approval"
+      },
+      {
+        "src": "assets/img/teal-10-under-the-hood.jpg",
+        "alt": "Under the hood: data flow from sources to landing and processed tables, then the semantic view, Cortex Agent, risk model and AI_COMPLETE into the app"
+      }
+    ],
+    "links": [
+      {
+        "kind": "try",
+        "label": "Try it",
+        "url": "https://sfc-gh-jastaub.github.io/teal-agentic-operations/try/"
+      },
+      {
+        "kind": "guide",
+        "label": "Guide",
+        "url": "https://sfc-gh-jastaub.github.io/teal-agentic-operations/"
+      },
+      {
+        "kind": "code",
+        "label": "Code",
+        "url": "https://github.com/sfc-gh-jastaub/teal-agentic-operations"
+      }
+    ],
+    "updated": "2026-12"
+  },
+  {
+    "id": "agentic-mortgage-value-chain",
+    "title": "Agentic mortgage value chain",
+    "format": "Live demo",
+    "industry": "Banking · Mortgages",
+    "summary": "A home-loan application walks itself through assessment: three PDFs landing on a stage start the run, AI_EXTRACT reads them, fixed SQL rules route them, and two Cortex Agents assess and decide, with an optional human gate. Only two of the six steps are agents.",
+    "features": [
+      "Cortex AI_EXTRACT",
+      "Cortex Agents",
+      "Cortex Search",
+      "Streams",
+      "Triggered tasks",
+      "Directory tables"
+    ],
+    "time": "About 90 s per application; pre-seed history 6 to 15 min before presenting",
+    "steps": [
+      "Submission",
+      "Extraction",
+      "Validation",
+      "Serviceability",
+      "Progression",
+      "Write back"
+    ],
+    "images": [
+      {
+        "src": "assets/img/mortgage-flow.jpg",
+        "alt": "Six steps from upload to governed record: documents arrive, AI_EXTRACT reads them, fixed rules route them, two Cortex Agents assess and decide, an optional human checkpoint, then the decision is recorded"
+      }
+    ],
+    "links": [
+      {
+        "kind": "guide",
+        "label": "README",
+        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/blob/main/agentic-mortgage-value-chain/README.md"
+      },
+      {
+        "kind": "guide",
+        "label": "Scenario",
+        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/blob/main/agentic-mortgage-value-chain/docs/demo-scenario.md"
+      },
+      {
+        "kind": "code",
+        "label": "Code",
+        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/tree/main/agentic-mortgage-value-chain"
+      }
+    ],
+    "updated": "2026-12"
+  },
+  {
+    "id": "synthetic-data-agentic-evaluations",
+    "title": "Synthetic data for agentic evaluations",
+    "format": "Demo notebook",
+    "industry": "Financial services · Mortgages",
+    "summary": "Build and test a mortgage origination agent without putting real customers into dev: mask prod, generate a synthetic copy, prove it matches prod, score agent v1 against v2, then promote to prod behind a score gate.",
+    "features": [
+      "Synthetic data generation",
+      "Masking policies",
+      "Semantic Views",
+      "Cortex Agents",
+      "Agent Evaluations"
+    ],
+    "time": "20 to 30 min one-off setup, then the notebook",
+    "steps": [
+      "Protect",
+      "Generate",
+      "Scorecard",
+      "Test",
+      "Evaluate",
+      "Promote"
+    ],
+    "images": [],
+    "links": [
+      {
+        "kind": "guide",
+        "label": "README",
+        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/blob/main/synthetic_data_agentic_evaluations_demo/README.md"
+      },
+      {
+        "kind": "code",
+        "label": "Code",
+        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/tree/main/synthetic_data_agentic_evaluations_demo"
+      }
+    ],
+    "updated": "2026-10"
+  },
+  {
+    "id": "cowork-enterprise-runbook",
+    "title": "CoWork enterprise runbook",
+    "format": "Notebook series",
+    "industry": "Asset management",
+    "summary": "A production runbook that takes a CoWork (Snowflake Intelligence) agent from raw tables to a governed, cost-controlled, evaluated deployment for business users, at a fictional buy-side firm.",
+    "features": [
+      "Semantic Views",
+      "Cortex Search",
+      "Cortex Agents",
+      "AI_REDACT",
+      "Budgets",
+      "Agent Evaluations",
+      "Snowflake Intelligence"
+    ],
+    "time": "9 SQL notebooks, run in order",
+    "steps": [
+      "Govern",
+      "Build",
+      "Go live"
+    ],
+    "images": [
+      {
+        "src": "assets/img/cowork-guide.jpg",
+        "alt": "CoWork Enterprise Deployment guide: the logic behind the nine notebooks"
+      }
+    ],
+    "links": [
+      {
+        "kind": "guide",
+        "label": "Guide",
+        "url": "cowork_enterprise_guide/CoWork_Enterprise_Overview.html"
+      },
+      {
+        "kind": "code",
+        "label": "Code",
+        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/tree/main/cowork_enterprise_guide"
+      }
+    ],
+    "updated": "2026-10"
+  },
+  {
+    "id": "snowbank-coco-demo",
+    "title": "SnowBank Cortex Code demo",
+    "format": "Live demo",
+    "industry": "Banking",
+    "summary": "Two stakeholder discovery notes become a full solution in one Cortex Code session: a design brief, raw, curated and analytics layers, a semantic view and agent, and an HTML report emailed from Snowflake Intelligence.",
+    "features": [
+      "Cortex Code",
+      "Cortex Analyst",
+      "Cortex Agents",
+      "Snowflake Intelligence",
+      "Agent skills"
+    ],
+    "time": "About 30 min, four scenes",
+    "steps": [
+      "Design",
+      "Build",
+      "Intelligence",
+      "Deliver"
+    ],
+    "images": [],
+    "links": [
+      {
+        "kind": "guide",
+        "label": "README",
+        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/blob/main/snowbank-coco-demo/README.md"
+      },
+      {
+        "kind": "slides",
+        "label": "Slides",
+        "url": "snowbank-coco-demo/Techweek%202026_Snowflake_v2.pdf"
+      },
+      {
+        "kind": "code",
+        "label": "Code",
+        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/tree/main/snowbank-coco-demo"
+      }
+    ],
+    "updated": "2026-10"
+  },
+  {
+    "id": "gst-analytics-ai-workshop",
+    "title": "GST analytics and AI workshop",
+    "format": "Workshop",
+    "industry": "Tax · Professional services",
+    "summary": "A tax team's monthly GST position across three ERPs: conform the ledgers, reconcile to the lodged BAS, then add AI-assisted classification, working papers and an agent.",
+    "features": [
+      "Snowflake Notebooks",
+      "Streamlit",
+      "Time Travel",
+      "Zero-copy cloning",
+      "AI_CLASSIFY",
+      "Cortex AI_COMPLETE",
+      "Semantic Views",
+      "Cortex Agents"
+    ],
+    "time": "Half day, two labs",
+    "steps": [
+      "Setup",
+      "Lab 1: foundation",
+      "Lab 2: Cortex AI"
+    ],
+    "images": [
+      {
+        "src": "assets/img/gst-guide.jpg",
+        "alt": "GST Analytics and AI on Snowflake workshop guide, with tabs for the overview and both labs: the Brindabella Group engagement, about 120 minutes of core content"
+      }
+    ],
+    "links": [
+      {
+        "kind": "guide",
+        "label": "Guide",
+        "url": "gsi-tax-gst-workshop/GSI_TAX_WorkshopMaterial/gsi_tax_workshop_complete.html"
+      },
+      {
+        "kind": "code",
+        "label": "Code",
+        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/tree/main/gsi-tax-gst-workshop"
+      }
+    ],
+    "updated": "2026-12"
+  },
+  {
+    "id": "snow-ambition-usecase-method",
+    "title": "Snow Ambition use-case method",
+    "format": "Build method",
+    "industry": "Any industry",
+    "summary": "A prompt playbook, pasted in order, that turns a one-page use-case canvas into a full demo, plus a presenter skill that preloads behaviour rails and known gotchas so each build runs first time.",
+    "features": [
+      "Cortex Code",
+      "Cortex Agents",
+      "Streamlit",
+      "Snowflake Notebooks"
+    ],
+    "time": "One session",
+    "steps": [
+      "Narrative",
+      "Design",
+      "Data",
+      "Semantic view + agent",
+      "Streamlit",
+      "React app",
+      "Notebook"
+    ],
+    "images": [],
+    "links": [
+      {
+        "kind": "guide",
+        "label": "Playbook",
+        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/blob/main/snow-ambition-usecase-method/snow-ambition-prompt-playbook.md"
+      },
+      {
+        "kind": "code",
+        "label": "Skill",
+        "url": "https://github.com/sfc-gh-jastaub/staub-apj-assets/blob/main/snow-ambition-usecase-method/staub-live-demo-driver/SKILL.md"
+      }
+    ],
+    "updated": "2026-07"
+  }
+]
