@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 700" width="1660" height="700" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>How a home loan application is assessed - six steps</title>
+  <desc>Plain-language flow of the six-act agentic mortgage assessment. Only steps 4 and 5 use AI; the routing decision in step 3 is fixed rules.</desc>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <rect width="1660" height="700" fill="#ffffff"/>
+
+  <!-- heading -->
+  <text x="30" y="42" font-size="21" font-weight="600" fill="#0f172a">How a home loan application gets assessed</text>
+  <text x="30" y="68" font-size="14" fill="#64748b">Six steps, start to finish, in about 90 seconds — and only two of them use AI.</text>
+
+  <!-- gated-mode banner over the two AI steps, tied to them so it does not read as an orphan -->
+  <rect x="900" y="96" width="470" height="42" rx="21" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="1135" y="115" font-size="12" font-weight="600" fill="#b45309" text-anchor="middle">OPTIONAL HUMAN CHECKPOINT</text>
+  <text x="1135" y="131" font-size="11.5" fill="#b45309" text-anchor="middle">A lender can pause before each AI step, see the evidence, and say no</text>
+  <path d="M 1040 138 L 1040 196" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+  <path d="M 1270 138 L 1270 196" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+
+  <!-- ===================== main row ===================== -->
+
+  <!-- customer -->
+  <rect x="20" y="200" width="180" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="110" y="232" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Customer applies</text>
+  <text x="110" y="256" font-size="12" fill="#475569" text-anchor="middle">
+    <tspan x="110">Uploads 3 documents</tspan>
+    <tspan x="110" dy="17">through the broker portal:</tspan>
+    <tspan x="110" dy="17">payslip, bank statement,</tspan>
+    <tspan x="110" dy="17">contract of sale</tspan>
+  </text>
+
+  <!-- step 1 -->
+  <rect x="250" y="200" width="180" height="120" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="264" y="224" font-size="11" font-weight="700" fill="#94a3b8">STEP 1</text>
+  <text x="264" y="245" font-size="14" font-weight="600" fill="#0f172a">Documents arrive</text>
+  <text x="264" y="268" font-size="12" fill="#475569">
+    <tspan x="264">The moment the files</tspan>
+    <tspan x="264" dy="16">land, the process starts</tspan>
+    <tspan x="264" dy="16">itself. Nobody presses</tspan>
+    <tspan x="264" dy="16">a button.</tspan>
+  </text>
+
+  <!-- step 2 -->
+  <rect x="480" y="200" width="180" height="120" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="494" y="224" font-size="11" font-weight="700" fill="#94a3b8">STEP 2</text>
+  <text x="494" y="245" font-size="14" font-weight="600" fill="#0f172a">Read the documents</text>
+  <text x="494" y="268" font-size="12" fill="#475569">
+    <tspan x="494">AI reads each PDF and</tspan>
+    <tspan x="494" dy="16">pulls out the income,</tspan>
+    <tspan x="494" dy="16">the employer and the</tspan>
+    <tspan x="494" dy="16">purchase price.</tspan>
+  </text>
+
+  <!-- step 3 : decision. Three lines only, because a fourth line was wide enough to spill
+       onto the diamond's slanted edges. -->
+  <path d="M 800 176 L 916 260 L 800 344 L 684 260 Z" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="800" y="243" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">STEP 3</text>
+  <text x="800" y="264" font-size="13.5" font-weight="600" fill="#7c2d12" text-anchor="middle">Automatic checks</text>
+  <text x="800" y="283" font-size="11.5" fill="#b45309" text-anchor="middle">Fixed rules, no AI</text>
+
+  <!-- step 4 : AI -->
+  <rect x="950" y="200" width="180" height="120" rx="12" fill="#eef4ff" stroke="#4f7dff" stroke-width="2.5"/>
+  <text x="964" y="224" font-size="11" font-weight="700" fill="#4f7dff">STEP 4 · AI</text>
+  <text x="964" y="245" font-size="14" font-weight="600" fill="#1e3a8a">Assess against policy</text>
+  <text x="964" y="268" font-size="12" fill="#334155">
+    <tspan x="964">Checks the application</tspan>
+    <tspan x="964" dy="16">against the bank's lending</tspan>
+    <tspan x="964" dy="16">rules, and quotes the</tspan>
+    <tspan x="964" dy="16">exact rules it relied on.</tspan>
+  </text>
+
+  <!-- step 5 : AI -->
+  <rect x="1180" y="200" width="180" height="120" rx="12" fill="#eef4ff" stroke="#4f7dff" stroke-width="2.5"/>
+  <text x="1194" y="224" font-size="11" font-weight="700" fill="#4f7dff">STEP 5 · AI</text>
+  <text x="1194" y="245" font-size="14" font-weight="600" fill="#1e3a8a">Decide next steps</text>
+  <text x="1194" y="268" font-size="12" fill="#334155">
+    <tspan x="1194">Takes that assessment</tspan>
+    <tspan x="1194" dy="16">and works out what to</tspan>
+    <tspan x="1194" dy="16">ask for, who does it, and</tspan>
+    <tspan x="1194" dy="16">what to tell the broker.</tspan>
+  </text>
+
+  <!-- step 6 -->
+  <rect x="1410" y="200" width="180" height="120" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+  <text x="1424" y="224" font-size="11" font-weight="700" fill="#15803d">STEP 6</text>
+  <text x="1424" y="245" font-size="14" font-weight="600" fill="#14532d">Record the decision</text>
+  <text x="1424" y="268" font-size="12" fill="#334155">
+    <tspan x="1424">Everything is written</tspan>
+    <tspan x="1424" dy="16">down and locked: the</tspan>
+    <tspan x="1424" dy="16">decision, the evidence,</tspan>
+    <tspan x="1424" dy="16">and who approved it.</tspan>
+  </text>
+
+  <!-- ===================== arrows, main row ===================== -->
+  <line x1="200" y1="260" x2="244" y2="260" stroke="#64748b" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="430" y1="260" x2="474" y2="260" stroke="#64748b" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="660" y1="260" x2="678" y2="260" stroke="#64748b" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="916" y1="260" x2="944" y2="260" stroke="#64748b" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="1130" y1="260" x2="1174" y2="260" stroke="#64748b" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="1360" y1="260" x2="1404" y2="260" stroke="#64748b" stroke-width="2" marker-end="url(#ah)"/>
+
+  <!-- What step 4 hands to step 5. Placed BELOW the boxes: the 50-unit gap between them
+       is far too narrow for this text, and centring it there put a box border straight
+       through the middle of the words. -->
+  <text x="1155" y="350" font-size="11.5" font-weight="600" fill="#4f7dff" text-anchor="middle">hands over its verdict</text>
+  <text x="1155" y="366" font-size="11.5" font-weight="600" fill="#4f7dff" text-anchor="middle">and the rules it quoted</text>
+
+  <!-- Why an application continues. Sits in the clear band between the banner and the
+       boxes; there is only ~34 units between the diamond's tip and step 4, which is not
+       enough to label the arrow itself. -->
+  <text x="933" y="164" font-size="10.5" fill="#15803d" text-anchor="middle">paperwork is fine —</text>
+  <text x="933" y="179" font-size="10.5" fill="#15803d" text-anchor="middle">continues to assessment</text>
+
+  <!-- ===================== send-back branch =====================
+       The arrowheads belong on the two paths that actually terminate at a box. An earlier
+       version put one on the vertical stem, where it pointed down into the middle of the
+       horizontal bracket at nothing. -->
+  <path d="M 800 344 L 800 430" stroke="#ef4444" stroke-width="2" fill="none"/>
+  <text x="812" y="392" font-size="11.5" font-weight="600" fill="#b91c1c">something is wrong with the paperwork</text>
+
+  <rect x="560" y="440" width="220" height="96" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="574" y="466" font-size="13" font-weight="600" fill="#991b1b">A document is missing</text>
+  <text x="574" y="488" font-size="11.5" fill="#7f1d1d">
+    <tspan x="574">One of the three required</tspan>
+    <tspan x="574" dy="15">documents was not supplied.</tspan>
+    <tspan x="574" dy="15">Sent back to the broker.</tspan>
+  </text>
+
+  <rect x="820" y="440" width="220" height="96" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="834" y="466" font-size="13" font-weight="600" fill="#991b1b">A document can't be read</text>
+  <text x="834" y="488" font-size="11.5" fill="#7f1d1d">
+    <tspan x="834">All three arrived, but a figure</tspan>
+    <tspan x="834" dy="15">needed to decide is unreadable.</tspan>
+    <tspan x="834" dy="15">Sent back to the broker.</tspan>
+  </text>
+
+  <path d="M 800 430 L 670 430 L 670 436" stroke="#ef4444" stroke-width="2" fill="none" marker-end="url(#ahr)"/>
+  <path d="M 800 430 L 930 430 L 930 436" stroke="#ef4444" stroke-width="2" fill="none" marker-end="url(#ahr)"/>
+
+  <!-- send-backs still get recorded -->
+  <path d="M 1040 488 L 1500 488 L 1500 324" stroke="#ef4444" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#ahr)"/>
+  <text x="1270" y="478" font-size="11.5" font-weight="600" fill="#b91c1c" text-anchor="middle">still recorded, with the reason — nothing is silently dropped</text>
+
+  <!-- ===================== callouts ===================== -->
+  <rect x="20" y="580" width="760" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="38" y="606" font-size="13" font-weight="600" fill="#0f172a">Only steps 4 and 5 use AI</text>
+  <text x="38" y="628" font-size="12" fill="#475569">
+    <tspan x="38">Reading the documents is automated, and the decision about which path an</tspan>
+    <tspan x="38" dy="16">application takes is fixed rules — the same inputs always give the same answer.</tspan>
+    <tspan x="38" dy="16">AI is used to assess and recommend, never to decide the route.</tspan>
+  </text>
+
+  <rect x="800" y="580" width="840" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="818" y="606" font-size="13" font-weight="600" fill="#0f172a">Applications with a problem never reach the AI steps</text>
+  <text x="818" y="628" font-size="12" fill="#475569">
+    <tspan x="818">If the paperwork is incomplete or unreadable, the application is sent back before any AI runs —</tspan>
+    <tspan x="818" dy="16">so nothing is spent assessing a file that cannot be assessed. It is still recorded in full, with the</tspan>
+    <tspan x="818" dy="16">reason, so the broker knows exactly what to fix and the bank has an audit trail either way.</tspan>
+  </text>
+</svg>

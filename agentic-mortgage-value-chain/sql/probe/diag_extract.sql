@@ -1,0 +1,42 @@
+USE DATABASE MORTGAGE_DEMO;
+USE SCHEMA CORE;
+USE WAREHOUSE MORTGAGE_DEMO_WH;
+
+-- Diagnosis: is act 2's latency a property of TASK EXECUTION, or of account AISQL
+-- capacity right now? Same procedure, same documents, called DIRECTLY.
+--
+-- Documents for the stuck run are already staged, so we can reuse them: seed a
+-- fresh RUN row pointing at the same prefix and call the extractor by hand.
+EXECUTE IMMEDIATE $$
+DECLARE
+  v_prefix STRING;
+  t0 TIMESTAMP_NTZ;
+  v_docs VARIANT;
+  ms NUMBER;
+BEGIN
+  SELECT STAGE_PREFIX INTO :v_prefix FROM RUN WHERE RUN_ID = 'R20260818225625_f01';
+
+  DELETE FROM DOCUMENT_EXTRACT   WHERE RUN_ID = 'DIAG1';
+  DELETE FROM APPLICATION_RECORD WHERE RUN_ID = 'DIAG1';
+  DELETE FROM RUN                WHERE RUN_ID = 'DIAG1';
+
+  INSERT INTO RUN (RUN_ID, FIXTURE_ID, MODE, STATUS, STAGE_PREFIX, STARTED_AT)
+  VALUES ('DIAG1', 'f01', 'AUTONOMOUS', 'RUNNING', :v_prefix, CURRENT_TIMESTAMP());
+
+  INSERT INTO APPLICATION_RECORD (RUN_ID, APP_ID, FIXTURE_ID, APPLICANT_NAME,
+      DECLARED_ANNUAL_INCOME, DECLARED_PURCHASE_PRICE, DOCUMENTS_REQUIRED)
+  SELECT 'DIAG1', 'APP-DIAG1', FIXTURE_ID, APPLICANT_NAME,
+         DECLARED_ANNUAL_INCOME, DECLARED_PURCHASE_PRICE, 3
+  FROM FIXTURE WHERE FIXTURE_ID = 'f01';
+
+  t0 := CURRENT_TIMESTAMP();
+  CALL SP_EXTRACT_DOCUMENTS('DIAG1') INTO :v_docs;
+  ms := DATEDIFF('millisecond', :t0, CURRENT_TIMESTAMP());
+
+  RETURN OBJECT_CONSTRUCT(
+    'direct_call_total_ms', :ms,
+    'documents_found', :v_docs:documents_found,
+    'per_doc', (SELECT ARRAY_AGG(OBJECT_CONSTRUCT('doc', DOC_TYPE, 'ms', EXTRACT_LATENCY_MS))
+                FROM DOCUMENT_EXTRACT WHERE RUN_ID = 'DIAG1'));
+END;
+$$;

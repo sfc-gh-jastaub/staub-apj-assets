@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Node / Next.js (app/)
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python (gen/generate.py)
+.venv/
+__pycache__/
+
+# Local logs and generated scratch
+*.log
+.upload_library.generated.sql
+
+# Cortex Code session files
+.snowflake/

@@ -1,0 +1,153 @@
+[
+  {
+    "fixture_id": "f01",
+    "applicant_name": "Priya Sharma",
+    "employer": "Meridian Health Group",
+    "property_address": "14 Rosebank Avenue, Hawthorn VIC 3122",
+    "declared_annual_income": 148000,
+    "declared_purchase_price": 840000,
+    "payslip_annual_income": 148000,
+    "closing_balance": 62400,
+    "expected_outcome": "CLEAN",
+    "documents": [
+      "payslip",
+      "bank_statement",
+      "contract_of_sale"
+    ],
+    "variance": 0.0,
+    "variance_exceeds_threshold": false,
+    "document_count": 3
+  },
+  {
+    "fixture_id": "f02",
+    "applicant_name": "Daniel Okafor",
+    "employer": "Trellis Logistics Pty Ltd",
+    "property_address": "8/221 Beaumont Street, Newcastle NSW 2300",
+    "declared_annual_income": 96000,
+    "declared_purchase_price": 610000,
+    "payslip_annual_income": 95200,
+    "closing_balance": 28750,
+    "expected_outcome": "CLEAN",
+    "documents": [
+      "payslip",
+      "bank_statement",
+      "contract_of_sale"
+    ],
+    "variance": 0.0083,
+    "variance_exceeds_threshold": false,
+    "document_count": 3
+  },
+  {
+    "fixture_id": "f03",
+    "applicant_name": "Mei-Ling Chen",
+    "employer": "Aurora Software Australia",
+    "property_address": "52 Kingsford Terrace, Indooroopilly QLD 4068",
+    "declared_annual_income": 212000,
+    "declared_purchase_price": 1150000,
+    "payslip_annual_income": 212000,
+    "closing_balance": 143900,
+    "expected_outcome": "CLEAN",
+    "documents": [
+      "payslip",
+      "bank_statement",
+      "contract_of_sale"
+    ],
+    "variance": 0.0,
+    "variance_exceeds_threshold": false,
+    "document_count": 3
+  },
+  {
+    "fixture_id": "f04",
+    "applicant_name": "Ravi & Anjali Patel",
+    "employer": "Northbridge Freight",
+    "property_address": "3 Cavendish Close, Craigieburn VIC 3064",
+    "declared_annual_income": 148000,
+    "declared_purchase_price": 780000,
+    "payslip_annual_income": 120620,
+    "closing_balance": 9400,
+    "expected_outcome": "FLAGGED",
+    "documents": [
+      "payslip",
+      "bank_statement",
+      "contract_of_sale"
+    ],
+    "variance": 0.185,
+    "variance_exceeds_threshold": true,
+    "document_count": 3
+  },
+  {
+    "fixture_id": "f05",
+    "applicant_name": "Sophie Marchetti",
+    "employer": "Halcyon Retail Group",
+    "property_address": "17 Ellesmere Road, Prospect SA 5082",
+    "declared_annual_income": 104000,
+    "declared_purchase_price": 545000,
+    "payslip_annual_income": 91500,
+    "closing_balance": 15200,
+    "expected_outcome": "FLAGGED",
+    "documents": [
+      "payslip",
+      "bank_statement",
+      "contract_of_sale"
+    ],
+    "variance": 0.1202,
+    "variance_exceeds_threshold": true,
+    "document_count": 3
+  },
+  {
+    "fixture_id": "f06",
+    "applicant_name": "Thomas Nguyen",
+    "employer": "Vale Engineering Services",
+    "property_address": "91 Marmion Street, Fremantle WA 6160",
+    "declared_annual_income": 132000,
+    "declared_purchase_price": 690000,
+    "payslip_annual_income": 121000,
+    "closing_balance": 41300,
+    "expected_outcome": "FLAGGED",
+    "documents": [
+      "payslip",
+      "bank_statement",
+      "contract_of_sale"
+    ],
+    "variance": 0.0833,
+    "variance_exceeds_threshold": true,
+    "document_count": 3
+  },
+  {
+    "fixture_id": "f07",
+    "applicant_name": "Grace Adeyemi",
+    "employer": "Sentinel Insurance Australia",
+    "property_address": "6 Lachlan Grove, Coburg VIC 3058",
+    "declared_annual_income": 118000,
+    "declared_purchase_price": 655000,
+    "payslip_annual_income": 118000,
+    "closing_balance": 33800,
+    "expected_outcome": "INCOMPLETE",
+    "documents": [
+      "payslip",
+      "bank_statement"
+    ],
+    "variance": 0.0,
+    "variance_exceeds_threshold": false,
+    "document_count": 2
+  },
+  {
+    "fixture_id": "f08",
+    "applicant_name": "Hamish Kowalski",
+    "employer": "Bright Harbour Trading",
+    "property_address": "28 Tannock Street, Balwyn North VIC 3104",
+    "declared_annual_income": 175000,
+    "declared_purchase_price": 925000,
+    "payslip_annual_income": null,
+    "closing_balance": 57600,
+    "expected_outcome": "EXTRACTION_FAILED",
+    "documents": [
+      "payslip",
+      "bank_statement",
+      "contract_of_sale"
+    ],
+    "variance": null,
+    "variance_exceeds_threshold": null,
+    "document_count": 3
+  }
+]

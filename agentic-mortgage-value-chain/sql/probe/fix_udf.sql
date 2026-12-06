@@ -1,0 +1,24 @@
+USE DATABASE MORTGAGE_DEMO;
+USE SCHEMA CORE;
+
+DROP FUNCTION IF EXISTS LOOKUP_TEST_ALIAS(STRING);
+
+CREATE OR REPLACE FUNCTION LOOKUP_REMEDIATION_ACTIONS(route_outcome STRING)
+RETURNS STRING
+LANGUAGE SQL
+COMMENT = 'Custom tool for the Progression Agent: standard actions for a route outcome.'
+AS
+$$
+  SELECT COALESCE(
+    NULLIF(
+      LISTAGG(ra.ACTION_CODE || ' [' || ra.OWNER || '] ' || ra.ACTION_TEXT, '\n')
+        WITHIN GROUP (ORDER BY ra.ACTION_CODE),
+      ''),
+    'No catalogued actions for outcome: ' || route_outcome
+  )
+  FROM REMEDIATION_ACTION ra
+  WHERE ra.ROUTE_OUTCOME = route_outcome
+$$;
+
+SELECT 'FLAGGED' AS input, LOOKUP_REMEDIATION_ACTIONS('FLAGGED') AS actions
+UNION ALL SELECT 'BOGUS', LOOKUP_REMEDIATION_ACTIONS('BOGUS');
