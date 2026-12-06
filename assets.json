@@ -1,5 +1,61 @@
 [
   {
+    "id": "wilderness-christmas-workshop",
+    "title": "Wilderness Outfitters Christmas workshop",
+    "format": "Workshop",
+    "industry": "Retail · Australia",
+    "summary": "An outdoor retailer's Christmas tent bet, in one day: an assistant for 72 store managers in CoWork, a plan for every store (send back, move or reorder) with a planner app you can try in the browser, then the evaluations and budget to run it until Christmas Eve.",
+    "features": [
+      "Cortex Code",
+      "Cortex Agents",
+      "Cortex Search",
+      "Semantic Views",
+      "Snowflake Intelligence",
+      "AI_CLASSIFY",
+      "Dynamic tables",
+      "Snowflake App Runtime",
+      "Agent Evaluations"
+    ],
+    "time": "One day, three labs (about 4 hours); browser demo of the planner with no account",
+    "steps": [
+      "Lab 1: assistant in CoWork",
+      "Lab 2: a plan for every store",
+      "Lab 3: ready for Christmas"
+    ],
+    "images": [
+      {
+        "src": "assets/img/wilderness-01-overview.jpg",
+        "alt": "Christmas Tent Planner: 5,141 tents to send back, 2,431 to move and 2,895 to reorder, state chips and a map of every store coloured MOVE IN or MOVE OUT, from the CHRISTMAS_PLAN dynamic table"
+      },
+      {
+        "src": "assets/img/wilderness-03-store.jpg",
+        "alt": "Parramatta store detail: 232 tents short, with tents arriving from four nearby stores and nothing left to reorder"
+      },
+      {
+        "src": "assets/img/wilderness-04-route.jpg",
+        "alt": "A sleigh route lit on the map: 85 tents from Osborne Park in Western Australia to Alexandria in Sydney, 3,295 km"
+      }
+    ],
+    "links": [
+      {
+        "kind": "try",
+        "label": "Try it",
+        "url": "https://sfc-gh-jastaub.github.io/wilderness-snowflake-workshop/demo/try/"
+      },
+      {
+        "kind": "guide",
+        "label": "Guide",
+        "url": "https://sfc-gh-jastaub.github.io/wilderness-snowflake-workshop/demo/"
+      },
+      {
+        "kind": "guide",
+        "label": "Workshop",
+        "url": "https://sfc-gh-jastaub.github.io/wilderness-snowflake-workshop/"
+      }
+    ],
+    "updated": "2026-12"
+  },
+  {
     "id": "teal-agentic-operations",
     "title": "Teal Agentic Operations",
     "format": "Demo app",
